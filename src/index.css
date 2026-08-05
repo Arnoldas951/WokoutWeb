@@ -252,30 +252,158 @@ textarea:focus {
   width: 70px;
 }
 
-.exercise-rows {
+/* Exercise + set editor */
+
+.exercise-cards {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 16px;
   margin-top: 8px;
 }
 
-.exercise-row {
+.exercise-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px 16px;
+  margin: 0;
+}
+
+.exercise-card-legend {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+  padding: 0 6px;
+}
+
+.exercise-card-header {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr 2fr auto;
+  grid-template-columns: 2fr 2fr auto;
   gap: 6px;
   align-items: center;
 }
 
-.exercise-row input {
+.exercise-card-header input {
   width: 100%;
 }
 
-.exercise-row-header {
+.set-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.set-row {
+  display: grid;
+  grid-template-columns: 28px 1fr 1fr 1fr 64px auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.set-row input[type='number'] {
+  width: 100%;
+}
+
+.set-row input[type='checkbox'] {
+  justify-self: center;
+}
+
+.set-row-header {
   padding: 0 2px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--text);
   opacity: 0.7;
+}
+
+.set-number {
+  font-size: 13px;
+  opacity: 0.7;
+  text-align: center;
+}
+
+.exercise-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.add-set {
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.exercise-volume {
+  font-size: 13px;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Exercise blocks on the detail page */
+
+.exercise-block {
+  margin-top: 24px;
+}
+
+.exercise-block-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.exercise-block-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.exercise-notes {
+  margin: 4px 0 0;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.warmup-set {
+  opacity: 0.6;
+}
+
+.warmup-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+/* Set summary on the workout list cards */
+
+.workout-card-exercises {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.workout-card-exercises li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.workout-card-exercises .exercise-sets {
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.workout-card-more {
+  opacity: 0.6;
+  font-style: italic;
 }
 
 .remove-row {

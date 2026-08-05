@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { deleteWorkout, getWorkout } from '../api/workouts';
 import { ApiError } from '../api/client';
-import { formatDate, formatDuration } from '../lib/format';
+import { formatDate, formatDuration, formatVolume } from '../lib/format';
 import type { Workout } from '../types/workout';
 
 export function WorkoutDetailPage() {
@@ -75,33 +75,49 @@ export function WorkoutDetailPage() {
           </div>
           <p className="workout-date">
             {formatDate(workout.date)} · {formatDuration(workout.duration)}
+            {workout.totalSets !== undefined && ` · ${workout.totalSets} sets`}
+            {workout.totalVolume !== undefined &&
+              ` · ${formatVolume(workout.totalVolume)} total`}
           </p>
           {workout.description && <p className="workout-description">{workout.description}</p>}
 
-          {workout.exercises.length > 0 && (
-            <table className="exercise-table">
-              <thead>
-                <tr>
-                  <th>Exercise</th>
-                  <th>Sets</th>
-                  <th>Reps</th>
-                  <th>Weight</th>
-                  <th>Notes</th>
-                </tr>
-              </thead>
-              <tbody>
-                {workout.exercises.map((exercise, index) => (
-                  <tr key={exercise.id ?? index}>
-                    <td>{exercise.name}</td>
-                    <td>{exercise.sets}</td>
-                    <td>{exercise.repetitions}</td>
-                    <td>{exercise.weight}</td>
-                    <td>{exercise.notes}</td>
+          {workout.exercises.map((exercise, index) => (
+            <section className="exercise-block" key={exercise.id ?? index}>
+              <div className="exercise-block-header">
+                <h2>{exercise.name}</h2>
+                {exercise.totalVolume !== undefined && exercise.totalVolume > 0 && (
+                  <span className="exercise-volume">{formatVolume(exercise.totalVolume)}</span>
+                )}
+              </div>
+              {exercise.notes && <p className="exercise-notes">{exercise.notes}</p>}
+
+              <table className="exercise-table">
+                <thead>
+                  <tr>
+                    <th>Set</th>
+                    <th>Reps</th>
+                    <th>Weight</th>
+                    <th>RPE</th>
+                    <th>Notes</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
+                </thead>
+                <tbody>
+                  {exercise.sets.map((set, setIndex) => (
+                    <tr key={set.id ?? setIndex} className={set.isWarmup ? 'warmup-set' : undefined}>
+                      <td>
+                        {set.setNumber ?? setIndex + 1}
+                        {set.isWarmup && <span className="warmup-tag"> warm-up</span>}
+                      </td>
+                      <td>{set.repetitions}</td>
+                      <td>{set.weight > 0 ? `${set.weight} kg` : 'bodyweight'}</td>
+                      <td>{set.rpe ?? '—'}</td>
+                      <td>{set.notes}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          ))}
         </>
       )}
     </div>

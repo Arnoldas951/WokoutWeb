@@ -5,8 +5,10 @@ export function Navbar() {
   const { isAuthenticated, username, logout } = useAuth();
   const navigate = useNavigate();
 
-  function handleLogout() {
-    logout();
+  async function handleLogout() {
+    // Awaited so the refresh token is revoked server side before we navigate;
+    // logout() swallows network errors and clears local state regardless.
+    await logout();
     navigate('/login');
   }
 
