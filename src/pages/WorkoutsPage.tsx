@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getWorkouts } from '../api/workouts';
 import { ApiError } from '../api/client';
-import { formatDate, formatDuration } from '../lib/format';
+import { formatDate, formatDuration, formatVolume, summariseSets } from '../lib/format';
 import type { Workout } from '../types/workout';
 
 export function WorkoutsPage() {
@@ -60,7 +60,23 @@ export function WorkoutsPage() {
             <p className="workout-date">{formatDate(workout.date)}</p>
             <p className="workout-exercise-count">
               {workout.exercises.length} exercise{workout.exercises.length === 1 ? '' : 's'}
+              {workout.totalSets !== undefined && ` · ${workout.totalSets} sets`}
+              {workout.totalVolume !== undefined && workout.totalVolume > 0 &&
+                ` · ${formatVolume(workout.totalVolume)}`}
             </p>
+            <ul className="workout-card-exercises">
+              {workout.exercises.slice(0, 3).map((exercise, index) => (
+                <li key={exercise.id ?? index}>
+                  <span className="exercise-name">{exercise.name}</span>
+                  <span className="exercise-sets">{summariseSets(exercise.sets)}</span>
+                </li>
+              ))}
+              {workout.exercises.length > 3 && (
+                <li className="workout-card-more">
+                  + {workout.exercises.length - 3} more
+                </li>
+              )}
+            </ul>
           </Link>
         ))}
       </div>
